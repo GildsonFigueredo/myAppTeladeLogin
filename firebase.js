@@ -10,8 +10,8 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 
 
 const firebaseConfig = {
-  apiKey: "AIzaSyBUcbMFpgwE5RaLR4qIxt-iYUAp6oxLT2E",
-  authDomain: "firabase-74d50.firebaseapp.com",
+  apiKey: "xxxxxxxxxxxxxxxxxxxxxxx",
+  authDomain: "xxxxxxxxxxxxxxxxxx",
   databaseURL: "https://firabase-74d50-default-rtdb.firebaseio.com",
   projectId: "firabase-74d50",
   storageBucket: "firabase-74d50.firebasestorage.app",
@@ -32,3 +32,4 @@ const auth = initializeAuth(app, {
 });
 
 export { auth };
+
