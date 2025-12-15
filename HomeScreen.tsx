@@ -1,13 +1,13 @@
 import React, { useEffect, useState } from "react";
 import { View, Text, Button } from "react-native";
-import { db, auth } from "../src/Config/firebase";
+import { db, auth } from "./firebaseConfig";
 import { collection, getDocs, DocumentData } from "firebase/firestore";
 import { signOut } from "firebase/auth";
 
 interface TesteData {
   id: string;
   Nome: string;
-  contato: number;
+  Peso: number;
 }
 
 export default function HomeScreen({ navigation }: any) {
@@ -16,7 +16,7 @@ export default function HomeScreen({ navigation }: any) {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const querySnapshot = await getDocs(collection(db, "teste"));
+        const querySnapshot = await getDocs(collection(db, "Atleta"));
         const lista: TesteData[] = [];
 
         querySnapshot.forEach((doc: DocumentData) => {
@@ -42,11 +42,12 @@ export default function HomeScreen({ navigation }: any) {
   };
 
   return (
-    <View style={{ padding: 20 }}>
+    <View style={{ padding: 40 }}>
       {dados.map((item) => (
-        <Text key={item.id}> Nome: {item.Nome} 
-         -- Contato: {item.contato}</Text>        
+        <Text style={{marginTop:20}} key={item.id}> Nome: {item.Nome} 
+         -- Peso: {item.Peso}</Text>        
       ))}
+      
       <Text style={{ marginTop: 20 }}>Dados carregados do Firestore!</Text>
       <Button title="Sair" onPress={handleLogout} />
     </View>
